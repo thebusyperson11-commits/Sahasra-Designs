@@ -62,37 +62,29 @@ export default function BookingForm() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    const path = 'appointments';
-    try {
-      // 1. Save to Firebase
-      await addDoc(collection(db, path), {
-        ...formData,
-        createdAt: serverTimestamp()
-      });
-
-      // 2. Prepare WhatsApp message
-      const whatsappBase = `https://wa.me/91${CONTACT_INFO.phone}`;
-      const message = `Hello, I have requested an appointment with the following details:
+    // 1. Prepare WhatsApp message immediately
+    const whatsappBase = `https://wa.me/91${CONTACT_INFO.phone}`;
+    const message = `Hello, I have requested an appointment with the following details:
 *Full Name:* ${formData.name}
 *Phone:* ${formData.phone}
 *Email:* ${formData.email}
 *Date:* ${formData.date}
 *Service:* ${formData.service}
 *Message:* ${formData.message || 'None'}`;
-      
-      const whatsappUrl = `${whatsappBase}?text=${encodeURIComponent(message)}`;
+    
+    const whatsappUrl = `${whatsappBase}?text=${encodeURIComponent(message)}`;
 
-      // 3. Show success UI then redirect
-      setIsSuccess(true);
-      
-      // Immediate redirect
-      window.location.href = whatsappUrl;
+    // 2. Start Firebase save in background (don't await it to block the UI)
+    const path = 'appointments';
+    addDoc(collection(db, path), {
+      ...formData,
+      createdAt: serverTimestamp()
+    }).catch(error => {
+      console.error("Background save failed:", error);
+    });
 
-    } catch (error) {
-      handleFirestoreError(error, OperationType.CREATE, path);
-    } finally {
-      setIsSubmitting(false);
-    }
+    // 3. Redirect immediately
+    window.location.href = whatsappUrl;
   };
 
   if (isSuccess) {
