@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "appointment": {
+      "title": "Appointment",
+      "description": "A booking request for saree draping services.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the client."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number for contact and payment coordination."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of the appointment."
+        },
+        "service": {
+          "type": "string",
+          "description": "Type of service requested."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional details or special requests."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of when the booking was made."
+        }
+      },
+      "required": ["name", "phone", "date", "service", "createdAt"]
+    }
+  },
+  "firestore": {
+    "appointments/{appointmentId}": {
+      "schema": "appointment",
+      "description": "Collection of all booking requests."
+    }
+  }
+}
