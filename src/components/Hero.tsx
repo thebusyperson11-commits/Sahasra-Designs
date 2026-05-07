@@ -20,13 +20,13 @@ export default function Hero() {
            transition={{ duration: 0.8 }}
         >
           <span className="inline-block text-xs uppercase tracking-[0.5em] text-brand-gold font-bold mb-6 px-4 py-1 border border-brand-gold/30 rounded-full">
-            Premium Saree Draping
+            Draping • Makeup • Hairstyling • Wedding Gifts
           </span>
           <h2 className="font-serif text-6xl md:text-8xl mb-8 leading-tight">
             Elegance in <span className="italic gold-gradient">Every Fold</span>
           </h2>
           <p className="text-lg md:text-xl text-white/70 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
-            Mastering the art of draping since years. From traditional bridal looks to modern fusion styles, we make you look your finest.
+            We don't just drape; we craft your complete look. From professional saree draping where we make you wear the saree perfectly, to exquisite makeup, hairstyles, and curated marriage gifts.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">

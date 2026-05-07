@@ -6,13 +6,14 @@ export default function Gallery() {
     <div id="gallery" className="py-24">
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div>
-          <h2 className="font-serif text-5xl mb-4">The Gallery</h2>
-          <p className="text-white/60 max-w-md">Browse our signature draping styles, from traditional classics to modern fusion.</p>
+          <h2 className="font-serif text-5xl mb-4">Our Services</h2>
+          <p className="text-white/60 max-w-md">We offer a complete suite of services including expert draping, makeup, hairstyles, and curated wedding gifts.</p>
         </div>
-        <div className="flex gap-4">
-          <span className="text-xs uppercase tracking-widest text-brand-gold font-semibold border-b border-brand-gold pb-1">All Styles</span>
-          <span className="text-xs uppercase tracking-widest text-white/40 font-semibold cursor-pointer hover:text-white transition-colors">Traditional</span>
-          <span className="text-xs uppercase tracking-widest text-white/40 font-semibold cursor-pointer hover:text-white transition-colors">Modern</span>
+        <div className="flex flex-wrap gap-4">
+          <span className="text-xs uppercase tracking-widest text-brand-gold font-semibold border-b border-brand-gold pb-1 cursor-pointer">All Services</span>
+          <span className="text-xs uppercase tracking-widest text-white/40 font-semibold cursor-pointer hover:text-white transition-colors">Draping</span>
+          <span className="text-xs uppercase tracking-widest text-white/40 font-semibold cursor-pointer hover:text-white transition-colors">Makeup & Hair</span>
+          <span className="text-xs uppercase tracking-widest text-white/40 font-semibold cursor-pointer hover:text-white transition-colors">Gifts</span>
         </div>
       </div>
 

@@ -1,40 +1,42 @@
 import { GalleryItem, Testimonial } from './types';
 
 export const SERVICES = [
-  'Full Saree Draping',
-  'Pleat Making (Pre-pleating)',
-  'Bridal Saree Draping',
-  'Saree Draping Tutorial'
+  'Full Saree Draping & Styling',
+  'Pre-pleating (Box Folding)',
+  'Professional Makeup Services',
+  'Wedding Hairstyles',
+  'Marriage Gifts & Trousseau',
+  'Bridal Packages'
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: '1',
     title: 'Classic Nivi Drape',
-    description: 'The timeless and most popular draping style, perfect for any occasion.',
+    description: 'The timeless and most popular draping style, perfectly fitted to your silhouette.',
     imageUrl: 'https://images.unsplash.com/photo-1610030469915-9a08fa996e4a?q=80&w=800&auto=format&fit=crop',
-    category: 'Traditional'
+    category: 'Saree Draping'
   },
   {
     id: '2',
-    title: 'Pre-Pleated Elegance',
-    description: 'Hassle-free pleating done beforehand for a quick and perfect look.',
-    imageUrl: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop',
-    category: 'Service'
+    title: 'Bridal Makeup & Hair',
+    description: 'Exquisite makeup and traditional hairstyles to complete your wedding look.',
+    imageUrl: 'https://images.unsplash.com/photo-1620912189865-1e34927a4b64?q=80&w=800&auto=format&fit=crop',
+    category: 'Beauty'
   },
   {
     id: '3',
-    title: 'Bridal Grandeur',
-    description: 'Intricate and secure draping designed to last through the grandest celebrations.',
-    imageUrl: 'https://images.unsplash.com/photo-1603969409447-ba8614ad478f?q=80&w=800&auto=format&fit=crop',
-    category: 'Bridal'
+    title: 'Bespoke Marriage Gifts',
+    description: 'Curated gift hampers and traditional return gifts for your special guests.',
+    imageUrl: 'https://images.unsplash.com/photo-1549439602-43ebca2327af?q=80&w=800&auto=format&fit=crop',
+    category: 'Gifts'
   },
   {
     id: '4',
-    title: 'Modern Fusion',
-    description: 'Contemporary styles that blend tradition with modern fashion trends.',
-    imageUrl: 'https://images.unsplash.com/photo-1549439602-43ebca2327af?q=80&w=800&auto=format&fit=crop',
-    category: 'Modern'
+    title: 'Pre-Pleated Perfection',
+    description: 'Hassle-free pre-pleating services for quick draping on event days.',
+    imageUrl: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=800&auto=format&fit=crop',
+    category: 'Pleating'
   }
 ];
 
@@ -63,5 +65,6 @@ export const CONTACT_INFO = {
   name: 'Sangeeta',
   phone: '9901428408',
   address: 'Vidya Nagar, 5th Cross, Near OPD, Bellary',
-  tagline: 'Elegance in Every Fold'
+  tagline: 'Elegance in Every Fold',
+  instagram: 'https://www.instagram.com/sahasra.designs.pleates'
 };
