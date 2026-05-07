@@ -85,10 +85,8 @@ export default function BookingForm() {
       // 3. Show success UI then redirect
       setIsSuccess(true);
       
-      // Delay redirect slightly so they see the success message
-      setTimeout(() => {
-        window.open(whatsappUrl, '_blank');
-      }, 1500);
+      // Immediate redirect
+      window.location.href = whatsappUrl;
 
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, path);
