@@ -1,6 +1,6 @@
 import React, { useId, useState } from 'react';
 import { motion } from 'motion/react';
-import { Calendar, Phone, User, MessageSquare, CheckCircle } from 'lucide-react';
+import { Calendar, Phone, User, MessageSquare, CheckCircle, Mail } from 'lucide-react';
 import { CONTACT_INFO, SERVICES } from '../constants';
 import { db, auth, serverTimestamp } from '../lib/firebase';
 import { collection, addDoc } from 'firebase/firestore';
@@ -48,9 +48,10 @@ export default function BookingForm() {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    email: '',
     date: '',
     service: SERVICES[0],
-    notes: ''
+    message: ''
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -63,11 +64,32 @@ export default function BookingForm() {
     
     const path = 'appointments';
     try {
+      // 1. Save to Firebase
       await addDoc(collection(db, path), {
         ...formData,
         createdAt: serverTimestamp()
       });
+
+      // 2. Prepare WhatsApp message
+      const whatsappBase = `https://wa.me/91${CONTACT_INFO.phone}`;
+      const message = `Hello, I have requested an appointment with the following details:
+*Full Name:* ${formData.name}
+*Phone:* ${formData.phone}
+*Email:* ${formData.email}
+*Date:* ${formData.date}
+*Service:* ${formData.service}
+*Message:* ${formData.message || 'None'}`;
+      
+      const whatsappUrl = `${whatsappBase}?text=${encodeURIComponent(message)}`;
+
+      // 3. Show success UI then redirect
       setIsSuccess(true);
+      
+      // Delay redirect slightly so they see the success message
+      setTimeout(() => {
+        window.open(whatsappUrl, '_blank');
+      }, 1500);
+
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, path);
     } finally {
@@ -87,12 +109,12 @@ export default function BookingForm() {
         </div>
         <h3 className="font-serif text-2xl mb-2">Booking Received!</h3>
         <p className="text-white/60 mb-6 font-light">
-          Thank you for choosing Sahasra. {CONTACT_INFO.name} will contact you shortly to confirm your appointment and share payment details via {CONTACT_INFO.phone}.
+          Redirecting you to WhatsApp to confirm your appointment and share payment details via {CONTACT_INFO.phone}.
         </p>
         <button 
           onClick={() => {
             setIsSuccess(false);
-            setFormData({ name: '', phone: '', date: '', service: SERVICES[0], notes: '' });
+            setFormData({ name: '', phone: '', email: '', date: '', service: SERVICES[0], message: '' });
           }}
           className="bg-brand-gold text-brand-black px-6 py-2 rounded-full font-bold hover:bg-white transition-colors"
         >
@@ -106,7 +128,7 @@ export default function BookingForm() {
     <div id="booking" className="max-w-2xl mx-auto">
       <div className="text-center mb-10">
         <h2 className="font-serif text-4xl mb-4">Book an Appointment</h2>
-        <p className="text-white/60 font-light">Professional draping services at your convenience.</p>
+        <p className="text-white/60 font-light">We offer complete styling including draping, makeup, and hair.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -145,7 +167,22 @@ export default function BookingForm() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <label className="text-[10px] uppercase tracking-[0.2em] text-brand-gold font-bold ml-1">Preferred Date</label>
+            <label className="text-[10px] uppercase tracking-[0.2em] text-brand-gold font-bold ml-1">Email Address</label>
+            <div className="relative">
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-gold/50" />
+              <input 
+                required
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                type="email" 
+                placeholder="Ex: priya@example.com"
+                className="w-full bg-brand-surface border border-white/10 rounded-xl py-3 pl-12 pr-4 focus:ring-1 focus:ring-brand-gold focus:border-brand-gold outline-none transition-all text-sm"
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <label className="text-[10px] uppercase tracking-[0.2em] text-brand-gold font-bold ml-1">Appointment Date</label>
             <div className="relative">
               <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-gold/50" />
               <input 
@@ -158,31 +195,32 @@ export default function BookingForm() {
               />
             </div>
           </div>
-          <div className="space-y-2">
-            <label className="text-[10px] uppercase tracking-[0.2em] text-brand-gold font-bold ml-1">Service</label>
-            <select 
-              name="service"
-              value={formData.service}
-              onChange={handleChange}
-              className="w-full bg-brand-surface border border-white/10 rounded-xl py-3 px-4 focus:ring-1 focus:ring-brand-gold focus:border-brand-gold outline-none transition-all appearance-none cursor-pointer text-sm"
-            >
-              {SERVICES.map(service => (
-                <option key={service} value={service}>{service}</option>
-              ))}
-            </select>
-          </div>
         </div>
 
         <div className="space-y-2">
-          <label className="text-[10px] uppercase tracking-[0.2em] text-brand-gold font-bold ml-1">Additional Notes</label>
+          <label className="text-[10px] uppercase tracking-[0.2em] text-brand-gold font-bold ml-1">Service Required</label>
+          <select 
+            name="service"
+            value={formData.service}
+            onChange={handleChange}
+            className="w-full bg-brand-surface border border-white/10 rounded-xl py-3 px-4 focus:ring-1 focus:ring-brand-gold focus:border-brand-gold outline-none transition-all appearance-none cursor-pointer text-sm"
+          >
+            {SERVICES.map(service => (
+              <option key={service} value={service}>{service}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-[10px] uppercase tracking-[0.2em] text-brand-gold font-bold ml-1">Extra Message</label>
           <div className="relative">
             <MessageSquare className="absolute left-4 top-4 w-4 h-4 text-brand-gold/50" />
             <textarea 
-              name="notes"
-              value={formData.notes}
+              name="message"
+              value={formData.message}
               onChange={handleChange}
               rows={4}
-              placeholder="Any special requests or event details..."
+              placeholder="Any special requests (Makeup styles, Hair preferences, or Gift details)..."
               className="w-full bg-brand-surface border border-white/10 rounded-xl py-3 pl-12 pr-4 focus:ring-1 focus:ring-brand-gold focus:border-brand-gold outline-none transition-all resize-none text-sm"
             />
           </div>
@@ -199,7 +237,7 @@ export default function BookingForm() {
         </motion.button>
         
         <p className="text-center text-[10px] text-white/40 italic">
-          * Note: Payments are coordinated via phone to ensure a personalized experience.
+          * Note: You will be redirected to WhatsApp to finalize details and payments.
         </p>
       </form>
     </div>
